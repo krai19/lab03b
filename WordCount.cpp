@@ -38,7 +38,7 @@ int WordCount::getWordCount(std::string word) const {
 	std::string wordF = makeValidWord(word);
   	if (wordF == "") return 0;
 
-  	size_t index = hash(word);
+  	size_t index = hash(wordF);
   	for (const auto& l : table[index]) {
     if (l.first == wordF) {
       return l.second;
@@ -49,7 +49,7 @@ int WordCount::getWordCount(std::string word) const {
 	
 int WordCount::incrWordCount(std::string word) {
 	std::string wordF = makeValidWord(word);
-  	if (wordF.empty()) return -1;
+  	if (wordF.empty()) return 0;
 
   	size_t index = hash(wordF);
 
@@ -82,7 +82,7 @@ int WordCount::decrWordCount(std::string word) {
     	}
   	}
 
- 	return 1;
+ 	return -1;
 }
 
 bool WordCount::isWordChar(char c) {
